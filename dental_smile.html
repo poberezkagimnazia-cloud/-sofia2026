@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Smile — Сучасна стоматологічна клініка</title>
+    <!-- Підключення Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Підключення шрифту Inter з підтримкою кирилиці -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Налаштування теми Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6', // Основний бірюзовий
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            sky: '#e0f2fe', // Світло-блакитний
+                            blue: '#0284c7', // Насичений блакитний
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Плавна анімація перемикання сторінок */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Активний стан посилання в навігації */
+        .nav-link.active {
+            color: #0d9488;
+            font-weight: 600;
+            position: relative;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #0284c7, #14b8a6);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen selection:bg-teal-200 selection:text-teal-900">
+
+    <!-- ШАПКА САЙТУ (Горизонтальна навігація) -->
+    <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-sky-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Логотип клініки -->
+                <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500 to-teal-400 flex items-center justify-center shadow-md shadow-teal-200/60 group-hover:scale-105 transition-transform">
+                        <!-- SVG Іконка зуба / усмішки -->
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2C7.5 2 5 5.5 5 9c0 3 1.5 5.5 2.5 9 .5 2 1.5 4 2.5 4s1.5-2.5 2-4.5c.5 2 1 4.5 2 4.5s2-2 2.5-4c1-3.5 2.5-6 2.5-9 0-3.5-2.5-7-7-7z"/>
+                            <path d="M8.5 9.5a3.5 3.5 0 0 0 7 0"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-sky-700 to-teal-600 bg-clip-text text-transparent leading-none">
+                            Dental Smile
+                        </span>
+                        <span class="text-[11px] font-medium text-slate-400 tracking-wider uppercase mt-0.5">
+                            Стоматологія
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Десктопна горизонтальна навігація (4 сторінки) -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link active text-slate-600 hover:text-teal-600 transition-colors py-1">
+                        Головна
+                    </button>
+                    <button onclick="navigateTo('about')" data-nav="about" class="nav-link text-slate-600 hover:text-teal-600 transition-colors py-1">
+                        Про нас
+                    </button>
+                    <button onclick="navigateTo('services')" data-nav="services" class="nav-link text-slate-600 hover:text-teal-600 transition-colors py-1">
+                        Наші послуги
+                    </button>
+                    <button onclick="navigateTo('contacts')" data-nav="contacts" class="nav-link text-slate-600 hover:text-teal-600 transition-colors py-1">
+                        Контакти
+                    </button>
+                </nav>
+
+                <!-- Кнопка швидкого запису в шапці -->
+                <div class="hidden md:block">
+                    <button onclick="openModal()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-600 hover:to-teal-600 text-white font-semibold text-sm shadow-md shadow-teal-200 transition-all hover:shadow-lg active:scale-95">
+                        Записатися
+                    </button>
+                </div>
+
+                <!-- Мобільна кнопка меню -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-sky-50 hover:text-teal-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Мобільне меню -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-sky-100 px-4 pt-2 pb-4 space-y-2 shadow-lg">
+            <button onclick="navigateTo('home'); toggleMobileMenu();" data-nav="home" class="block w-full text-left px-4 py-3 rounded-xl text-slate-700 hover:bg-teal-50 hover:text-teal-700 font-medium">Головна</button>
+            <button onclick="navigateTo('about'); toggleMobileMenu();" data-nav="about" class="block w-full text-left px-4 py-3 rounded-xl text-slate-700 hover:bg-teal-50 hover:text-teal-700 font-medium">Про нас</button>
+            <button onclick="navigateTo('services'); toggleMobileMenu();" data-nav="services" class="block w-full text-left px-4 py-3 rounded-xl text-slate-700 hover:bg-teal-50 hover:text-teal-700 font-medium">Наші послуги</button>
+            <button onclick="navigateTo('contacts'); toggleMobileMenu();" data-nav="contacts" class="block w-full text-left px-4 py-3 rounded-xl text-slate-700 hover:bg-teal-50 hover:text-teal-700 font-medium">Контакти</button>
+            <button onclick="openModal(); toggleMobileMenu();" class="w-full mt-2 px-4 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-teal-500 text-white font-semibold text-center shadow">
+                Записатися на прийом
+            </button>
+        </div>
+    </header>
+
+    <!-- ОСНОВНИЙ КОНТЕНТ -->
+    <main class="flex-grow">
+
+        <!-- ========================================== -->
+        <!-- СТОРІНКА 1: ГОЛОВНА                        -->
+        <!-- ========================================== -->
+        <section id="page-home" class="page-section active">
+            <!-- Великий тематичний банер -->
+            <div class="relative overflow-hidden bg-gradient-to-br from-sky-50 via-white to-teal-50 border-b border-sky-100">
+                <!-- Декоративні плями фону -->
+                <div class="absolute -top-24 -right-24 w-96 h-96 bg-teal-200/30 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 -left-24 w-80 h-80 bg-sky-200/40 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        
+                        <!-- Текстова частина банера -->
+                        <div class="lg:col-span-6 space-y-6 relative z-10 text-center lg:text-left">
+                            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white border border-teal-200 text-teal-700 text-sm font-semibold shadow-sm">
+                                <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
+                                <span>Стоматологічна клініка преміум-класу</span>
+                            </div>
+
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                                <span class="bg-gradient-to-r from-sky-600 to-teal-500 bg-clip-text text-transparent">Dental Smile</span>
+                            </h1>
+
+                            <p class="text-xl sm:text-2xl font-medium text-slate-700 leading-relaxed">
+                                Здорова усмішка — наша турбота!
+                            </p>
+
+                            <p class="text-slate-500 text-base sm:text-lg max-w-xl mx-auto lg:mx-0">
+                                Безболісне лікування, сучасне європейське обладнання та команда досвідчених лікарів, які подарують вам упевненість у кожній усмішці.
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                                <button onclick="openModal()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-600 hover:to-teal-600 text-white font-bold text-base shadow-lg shadow-teal-300/50 transition-all transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center space-x-2">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <span>Записатися на прийом</span>
+                                </button>
+                                <button onclick="navigateTo('services')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 font-semibold text-base transition-colors">
+                                    Наші послуги
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Фотографія банера (Красива усмішка) -->
+                        <div class="lg:col-span-6 relative">
+                            <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-sky-200/70 border-4 border-white aspect-[4/3] bg-sky-100">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=85" 
+                                    alt="Щаслива людина з красивою білосніжною усмішкою в клініці Dental Smile"
+                                    class="w-full h-full object-cover object-center"
+                                    onerror="this.src='https://placehold.co/800x600/e0f2fe/0d9488?text=Dental+Smile'"
+                                >
+                                <!-- Градієнтне накладання знизу для м'якості -->
+                                <div class="absolute inset-0 bg-gradient-to-t from-sky-900/20 via-transparent to-transparent"></div>
+                            </div>
+
+                            <!-- Плаваюча картка довіри -->
+                            <div class="hidden sm:flex items-center space-x-3 bg-white/95 backdrop-blur p-4 rounded-2xl shadow-xl border border-teal-100 absolute -bottom-6 -left-6">
+                                <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center font-bold text-xl">
+                                    5.0
+                                </div>
+                                <div>
+                                    <div class="flex text-amber-400 text-sm">
+                                        ★★★★★
+                                    </div>
+                                    <p class="text-xs font-semibold text-slate-700">Понад 2 500 задоволених пацієнтів</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Блок ключових переваг -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Перевага 1 -->
+                    <div class="bg-white p-7 rounded-3xl shadow-sm border border-sky-100 hover:shadow-md hover:border-teal-200 transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-5">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">100% Безпека та стерильність</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Дотримуємося найвищих європейських стандартів дезінфекції та стерилізації інструментів за програмами «АнтиСНІД» та «Антигепатит».</p>
+                    </div>
+
+                    <!-- Перевага 2 -->
+                    <div class="bg-white p-7 rounded-3xl shadow-sm border border-sky-100 hover:shadow-md hover:border-teal-200 transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center mb-5">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Сучасне обладнання</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Використовуємо 3D-томографи, стоматологічні мікроскопи та цифрові сканери для максимально точної діагностики та лікування.</p>
+                    </div>
+
+                    <!-- Перевага 3 -->
+                    <div class="bg-white p-7 rounded-3xl shadow-sm border border-sky-100 hover:shadow-md hover:border-teal-200 transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-100 text-cyan-600 flex items-center justify-center mb-5">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Лікування без болю</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Сучасні методи анестезії та турботливий підхід гарантують повний комфорт навіть для найменших і найбільш чутливих пацієнтів.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- СТОРІНКА 2: ПРО НАС                        -->
+        <!-- ========================================== -->
+        <section id="page-about" class="page-section">
+            <div class="bg-gradient-to-r from-sky-600 to-teal-500 py-14 text-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">Про нашу клініку</h2>
+                    <p class="text-sky-100 max-w-2xl mx-auto text-lg">
+                        Понад 10 років ми створюємо здорові та сяючі усмішки у комфортній атмосфері довіри та професіоналізму.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+                <!-- Історія та філософія -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="rounded-3xl overflow-hidden shadow-lg border-4 border-white aspect-video lg:aspect-[4/3]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" 
+                            alt="Сучасний кабінет стоматологічної клініки Dental Smile"
+                            class="w-full h-full object-cover"
+                            onerror="this.src='https://placehold.co/800x600/ccfbf1/0f766e?text=Dental+Smile+Interior'"
+                        >
+                    </div>
+                    <div class="space-y-5">
+                        <span class="text-teal-600 font-bold text-sm uppercase tracking-wider">Наша філософія</span>
+                        <h3 class="text-3xl font-bold text-slate-900">Турбота про кожного пацієнта, як про рідного</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Клініка <strong>Dental Smile</strong> була заснована з єдиною метою — змінити уявлення людей про візит до стоматолога. Ми поєднали передові світові технології, сертифіковані матеріали та щиру людську турботу.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed">
+                            Наші лікарі постійно підвищують кваліфікацію на міжнародних конгресах і майстер-класах, щоб пропонувати вам найефективніші та найменш травматичні методи лікування.
+                        </p>
+
+                        <!-- Цифри -->
+                        <div class="grid grid-cols-3 gap-4 pt-4">
+                            <div class="bg-sky-50 p-4 rounded-2xl text-center border border-sky-100">
+                                <div class="text-2xl sm:text-3xl font-extrabold text-sky-600">10+</div>
+                                <div class="text-xs sm:text-sm text-slate-600 font-medium mt-1">Років досвіду</div>
+                            </div>
+                            <div class="bg-teal-50 p-4 rounded-2xl text-center border border-teal-100">
+                                <div class="text-2xl sm:text-3xl font-extrabold text-teal-600">12</div>
+                                <div class="text-xs sm:text-sm text-slate-600 font-medium mt-1">Лікарів-експертів</div>
+                            </div>
+                            <div class="bg-cyan-50 p-4 rounded-2xl text-center border border-cyan-100">
+                                <div class="text-2xl sm:text-3xl font-extrabold text-cyan-600">2500+</div>
+                                <div class="text-xs sm:text-sm text-slate-600 font-medium mt-1">Усмішок</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Наша команда -->
+                <div>
+                    <div class="text-center mb-10">
+                        <h3 class="text-3xl font-bold text-slate-900">Наші провідні лікарі</h3>
+                        <p class="text-slate-500 mt-2">Спеціалісти, яким можна довірити найцінніше — своє здоров'я</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Лікар 1 -->
+                        <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-sky-100 text-center p-6 hover:shadow-md transition-shadow">
+                            <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-teal-100 mb-4">
+                                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80" alt="Олена Коваленко" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/200x200/e0f2fe/0284c7?text=Doctor'">
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-800">Олена Коваленко</h4>
+                            <p class="text-teal-600 font-medium text-sm mb-2">Головний лікар, стоматолог-терапевт</p>
+                            <p class="text-slate-500 text-sm">Стаж роботи 14 років. Спеціалізується на естетичній реставрації та ендодонтії під мікроскопом.</p>
+                        </div>
+
+                        <!-- Лікар 2 -->
+                        <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-sky-100 text-center p-6 hover:shadow-md transition-shadow">
+                            <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-sky-100 mb-4">
+                                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400&q=80" alt="Дмитро Мельник" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/200x200/ccfbf1/0d9488?text=Doctor'">
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-800">Дмитро Мельник</h4>
+                            <p class="text-teal-600 font-medium text-sm mb-2">Хірург-імплантолог</p>
+                            <p class="text-slate-500 text-sm">Стаж роботи 11 років. Експерт у сфері дентальної імплантації та кісткової пластики.</p>
+                        </div>
+
+                        <!-- Лікар 3 -->
+                        <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-sky-100 text-center p-6 hover:shadow-md transition-shadow">
+                            <div class="w-28 h-28 mx-auto rounded-full overflow-hidden border-4 border-cyan-100 mb-4">
+                                <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=400&q=80" alt="Ірина Савченко" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/200x200/e0f2fe/0d9488?text=Doctor'">
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-800">Ірина Савченко</h4>
+                            <p class="text-teal-600 font-medium text-sm mb-2">Лікар-ортодонт</p>
+                            <p class="text-slate-500 text-sm">Стаж роботи 9 років. Вирівнювання прикусу сучасними брекет-системами та елайнерами.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- СТОРІНКА 3: НАШІ ПОСЛУГИ                   -->
+        <!-- ========================================== -->
+        <section id="page-services" class="page-section">
+            <div class="bg-gradient-to-r from-sky-600 to-teal-500 py-14 text-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">Наші послуги</h2>
+                    <p class="text-sky-100 max-w-2xl mx-auto text-lg">
+                        Повний спектр сучасної стоматології для дорослих і дітей з гарантією якості.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Послуга 1 -->
+                    <div class="bg-white rounded-3xl p-7 shadow-sm border border-sky-100 hover:shadow-lg hover:border-teal-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-5 text-2xl">
+                                🦷
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Терапевтична стоматологія</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed mb-4">
+                                Безболісне лікування карієсу, пульпіту, періодонтиту та естетична реставрація зубів сучасними фотополімерними матеріалами.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="font-bold text-teal-600">від 1 200 грн</span>
+                            <button onclick="openModal('Терапевтична стоматологія')" class="text-sm font-semibold text-sky-600 hover:text-teal-600 transition-colors">
+                                Записатися →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Послуга 2 -->
+                    <div class="bg-white rounded-3xl p-7 shadow-sm border border-sky-100 hover:shadow-lg hover:border-teal-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center mb-5 text-2xl">
+                                ✨
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Професійна гігієна та відбілювання</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed mb-4">
+                                Ультразвукова чистка, система AirFlow для видалення нальоту та безпечне клінічне відбілювання до 6 тонів світліше.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="font-bold text-teal-600">від 1 500 грн</span>
+                            <button onclick="openModal('Професійна гігієна та відбілювання')" class="text-sm font-semibold text-sky-600 hover:text-teal-600 transition-colors">
+                                Записатися →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Послуга 3 -->
+                    <div class="bg-white rounded-3xl p-7 shadow-sm border border-sky-100 hover:shadow-lg hover:border-teal-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-cyan-100 text-cyan-600 flex items-center justify-center mb-5 text-2xl">
+                                🔩
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Імплантація та хірургія</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed mb-4">
+                                Встановлення імплантів провідних світових брендів (Швейцарія, Корея) з довічною гарантією та атравматичне видалення зубів.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="font-bold text-teal-600">від 14 000 грн</span>
+                            <button onclick="openModal('Імплантація та хірургія')" class="text-sm font-semibold text-sky-600 hover:text-teal-600 transition-colors">
+                                Записатися →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Послуга 4 -->
+                    <div class="bg-white rounded-3xl p-7 shadow-sm border border-sky-100 hover:shadow-lg hover:border-teal-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-5 text-2xl">
+                                😁
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Ортодонтія (Брекети та елайнери)</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed mb-4">
+                                Вирівнювання зубів та корекція прикусу в будь-якому віці за допомогою естетичних брекет-систем або прозорих кап.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="font-bold text-teal-600">від 18 000 грн</span>
+                            <button onclick="openModal('Ортодонтія')" class="text-sm font-semibold text-sky-600 hover:text-teal-600 transition-colors">
+                                Записатися →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Послуга 5 -->
+                    <div class="bg-white rounded-3xl p-7 shadow-sm border border-sky-100 hover:shadow-lg hover:border-teal-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center mb-5 text-2xl">
+                                👑
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Протезування та вініри</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed mb-4">
+                                Керамічні вініри для голлівудської усмішки, коронки з діоксиду цирконію та сучасні знімні й незнімні конструкції.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="font-bold text-teal-600">від 6 500 грн</span>
+                            <button onclick="openModal('Протезування та вініри')" class="text-sm font-semibold text-sky-600 hover:text-teal-600 transition-colors">
+                                Записатися →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Послуга 6 -->
+                    <div class="bg-white rounded-3xl p-7 shadow-sm border border-sky-100 hover:shadow-lg hover:border-teal-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-cyan-100 text-cyan-600 flex items-center justify-center mb-5 text-2xl">
+                                🧸
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-2">Дитяча стоматологія</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed mb-4">
+                                Адаптаційні візити у формі гри, герметизація фісур, профілактика та дбайливе лікування молочних і постійних зубів.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <span class="font-bold text-teal-600">від 900 грн</span>
+                            <button onclick="openModal('Дитяча стоматологія')" class="text-sm font-semibold text-sky-600 hover:text-teal-600 transition-colors">
+                                Записатися →
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- СТОРІНКА 4: КОНТАКТИ                       -->
+        <!-- ========================================== -->
+        <section id="page-contacts" class="page-section">
+            <div class="bg-gradient-to-r from-sky-600 to-teal-500 py-14 text-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mb-3">Контакти</h2>
+                    <p class="text-sky-100 max-w-2xl mx-auto text-lg">
+                        Ми завжди раді бачити вас у клініці Dental Smile. Записуйтесь зручним для вас способом!
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    
+                    <!-- Контактна інформація -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-white p-8 rounded-3xl shadow-sm border border-sky-100 space-y-6">
+                            <h3 class="text-2xl font-bold text-slate-900 mb-4">Як нас знайти</h3>
+
+                            <!-- Адреса -->
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Адреса клініки</h4>
+                                    <p class="text-slate-800 font-semibold text-lg mt-0.5">м. Київ, вул. Здоров'я, 24</p>
+                                    <p class="text-slate-500 text-sm">БЦ «Сяйво», 2 поверх (зручна парковка)</p>
+                                </div>
+                            </div>
+
+                            <!-- Телефон -->
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Номер телефону</h4>
+                                    <a href="tel:+380671234567" class="text-slate-800 hover:text-teal-600 font-semibold text-lg mt-0.5 block transition-colors">
+                                        +38 (067) 123-45-67
+                                    </a>
+                                    <a href="tel:+380441234567" class="text-slate-500 hover:text-teal-600 text-sm block transition-colors">
+                                        +38 (044) 123-45-67
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Графік роботи -->
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 rounded-2xl bg-cyan-100 text-cyan-600 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Графік роботи</h4>
+                                    <p class="text-slate-800 font-semibold mt-0.5">Пн – Пт: 09:00 – 20:00</p>
+                                    <p class="text-slate-700 font-medium text-sm">Сб: 10:00 – 17:00</p>
+                                    <p class="text-slate-400 text-sm">Нд: вихідний</p>
+                                </div>
+                            </div>
+
+                            <!-- Електронна пошта -->
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Електронна пошта</h4>
+                                    <a href="mailto:info@dentalsmile.ua" class="text-slate-800 hover:text-teal-600 font-semibold text-lg mt-0.5 block transition-colors">
+                                        info@dentalsmile.ua
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Форма зворотного зв'язку -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-white p-8 rounded-3xl shadow-sm border border-sky-100 h-full">
+                            <h3 class="text-2xl font-bold text-slate-900 mb-2">Напишіть нам</h3>
+                            <p class="text-slate-500 text-sm mb-6">Залиште повідомлення, і наш адміністратор зв'яжеться з вами протягом 15 хвилин.</p>
+                            
+                            <form onsubmit="handleContactSubmit(event)" class="space-y-5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Ваше ім'я</label>
+                                        <input type="text" required placeholder="Олександр" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none transition-all bg-slate-50/50">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Телефон</label>
+                                        <input type="tel" required placeholder="+38 (0XX) XXX-XX-XX" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none transition-all bg-slate-50/50">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">Електронна пошта (необов'язково)</label>
+                                    <input type="email" placeholder="example@mail.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none transition-all bg-slate-50/50">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">Повідомлення або питання</label>
+                                    <textarea rows="4" required placeholder="Яка послуга вас цікавить?" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none transition-all bg-slate-50/50 resize-none"></textarea>
+                                </div>
+                                <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-600 hover:to-teal-600 text-white font-bold shadow-md shadow-teal-200 transition-all active:scale-95">
+                                    Надіслати повідомлення
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ПІДВАЛ САЙТУ -->
+    <footer class="bg-slate-900 text-slate-300 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 to-teal-400 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M12 2C7.5 2 5 5.5 5 9c0 3 1.5 5.5 2.5 9 .5 2 1.5 4 2.5 4s1.5-2.5 2-4.5c.5 2 1 4.5 2 4.5s2-2 2.5-4c1-3.5 2.5-6 2.5-9 0-3.5-2.5-7-7-7z"/>
+                        </svg>
+                    </div>
+                    <span class="text-lg font-bold text-white">Dental Smile</span>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-6 text-sm">
+                    <button onclick="navigateTo('home')" class="hover:text-teal-400 transition-colors">Головна</button>
+                    <button onclick="navigateTo('about')" class="hover:text-teal-400 transition-colors">Про нас</button>
+                    <button onclick="navigateTo('services')" class="hover:text-teal-400 transition-colors">Наші послуги</button>
+                    <button onclick="navigateTo('contacts')" class="hover:text-teal-400 transition-colors">Контакти</button>
+                </div>
+
+                <p class="text-xs text-slate-500">
+                    © 2026 Стоматологічна клініка «Dental Smile». Всі права захищено.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНЕ ВІКНО: ЗАПИС НА ПРИЙОМ -->
+    <div id="appointment-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-sky-100 relative animate-[fadeIn_0.25s_ease-out]">
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <div class="mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900">Запис на прийом</h3>
+                <p class="text-slate-500 text-sm mt-1">Заповніть форму, і ми підберемо зручний для вас час.</p>
+            </div>
+
+            <form onsubmit="handleAppointmentSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Ваше ім'я</label>
+                    <input type="text" required placeholder="Введіть ваше ім'я" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Номер телефону</label>
+                    <input type="tel" required placeholder="+38 (0XX) XXX-XX-XX" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Оберіть послугу</label>
+                    <select id="service-select" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none bg-white">
+                        <option>Первинна консультація</option>
+                        <option>Терапевтична стоматологія</option>
+                        <option>Професійна гігієна та відбілювання</option>
+                        <option>Імплантація та хірургія</option>
+                        <option>Ортодонтія</option>
+                        <option>Протезування та вініри</option>
+                        <option>Дитяча стоматологія</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Бажана дата</label>
+                    <input type="date" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-teal-500 hover:from-sky-600 hover:to-teal-600 text-white font-bold shadow-md shadow-teal-200 transition-all active:scale-95 mt-2">
+                    Підтвердити запис
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ВСПЛИВАЮЧЕ ПОВІДОМЛЕННЯ (Toast замість alert) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-slate-900 text-white px-6 py-4 rounded-2xl shadow-2xl border border-teal-500/40 flex items-center space-x-3 animate-[fadeIn_0.3s_ease-out]">
+        <div class="w-8 h-8 rounded-full bg-teal-500/20 text-teal-400 flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+            </svg>
+        </div>
+        <p id="toast-message" class="text-sm font-medium"></p>
+    </div>
+
+    <!-- ЛОГІКА ПЕРЕМИКАННЯ СТОРІНОК ТА ФОРМ -->
+    <script>
+        /**
+         * Функція перемикання між 4 сторінками сайту
+         * @param {string} pageId - 'home', 'about', 'services', 'contacts'
+         */
+        function navigateTo(pageId) {
+            // Приховуємо всі сторінки
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Показуємо потрібну сторінку
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Оновлюємо активний стан у навігації
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.dataset.nav === pageId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            // Плавно прокручуємо вгору
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Відкриття / закриття мобільного меню
+         */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        /**
+         * Відкриття модального вікна запису на прийом
+         * @param {string} [serviceName] - Необов'язкова назва послуги для автовибору
+         */
+        function openModal(serviceName) {
+            const modal = document.getElementById('appointment-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (serviceName) {
+                const select = document.getElementById('service-select');
+                for (let option of select.options) {
+                    if (option.text === serviceName) {
+                        select.value = serviceName;
+                        break;
+                    }
+                }
+            }
+        }
+
+        /**
+         * Закриття модального вікна
+         */
+        function closeModal() {
+            const modal = document.getElementById('appointment-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Закриття модального вікна при кліку на фон
+        document.getElementById('appointment-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        /**
+         * Показ красивого повідомлення (Toast) замість alert()
+         * @param {string} message - Текст повідомлення
+         */
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4000);
+        }
+
+        /**
+         * Обробка форми запису на прийом
+         */
+        function handleAppointmentSubmit(event) {
+            event.preventDefault();
+            closeModal();
+            event.target.reset();
+            showToast('Дякуємо! Ваша заявка на прийом успішно прийнята. Очікуйте на дзвінок.');
+        }
+
+        /**
+         * Обробка форми зворотного зв'язку на сторінці "Контакти"
+         */
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            event.target.reset();
+            showToast('Повідомлення надіслано! Ми відповімо вам найближчим часом.');
+        }
+    </script>
+</body>
+</html>
